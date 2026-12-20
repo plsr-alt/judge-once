@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "judge-once"
+version = "0.1.0"
+description = "Fix the pass bar and the date first, then judge the experiment exactly once."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+judge-once = "judge_once:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["judge_once.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["judge_once.py", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
